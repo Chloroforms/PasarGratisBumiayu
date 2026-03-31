@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASAR GRATIS BUMIAYU - 5 APRIL 2026 | Punk Meets Solarpunk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Chakra+Petch:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-green: #39ff14;
+            --solar-gold: #ffd700;
+            --punk-pink: #ff006e;
+            --cyber-cyan: #00f5ff;
+            --earth-brown: #8b4513;
+            --leaf-green: #228b22;
+            --dark-bg: #0a0a0a;
+            --grid-line: rgba(57, 255, 20, 0.2);
+            --alert-red: #ff3333;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Pattern */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Floating Solar Particles */
+        .solar-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 1s infinite;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--punk-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--cyber-cyan);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(78px, 9999px, 21px, 0); }
+            40% { clip: rect(12px, 9999px, 58px, 0); }
+            60% { clip: rect(89px, 9999px, 14px, 0); }
+            80% { clip: rect(45px, 9999px, 67px, 0); }
+            100% { clip: rect(23px, 9999px, 91px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 45px, 0); }
+            40% { clip: rect(78px, 9999px, 23px, 0); }
+            60% { clip: rect(34px, 9999px, 89px, 0); }
+            80% { clip: rect(56px, 9999px, 12px, 0); }
+            100% { clip: rect(91px, 9999px, 67px, 0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(-2deg); }
+            20% { transform: skew(2deg); }
+            30% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: linear-gradient(90deg, var(--alert-red), var(--punk-pink));
+            color: #000;
+            text-align: center;
+            padding: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            animation: alertPulse 2s infinite;
+            border-bottom: 3px solid var(--neon-green);
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Header Section */
+        header {
+            position: relative;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--neon-green);
+            background: linear-gradient(180deg, rgba(10,10,10,0.9) 0%, rgba(34,139,34,0.1) 100%);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--solar-gold);
+            color: #000;
+            padding: 15px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            transform: rotate(-2deg);
+            margin-bottom: 20px;
+            box-shadow: 5px 5px 0 var(--punk-pink);
+            border: 2px solid #000;
+            animation: dateGlow 3s infinite;
+        }
+
+        @keyframes dateGlow {
+            0%, 100% { box-shadow: 5px 5px 0 var(--punk-pink), 0 0 20px var(--solar-gold); }
+            50% { box-shadow: 5px 5px 0 var(--punk-pink), 0 0 40px var(--solar-gold); }
+        }
+
+        .punk-badge {
+            display: inline-block;
+            background: var(--punk-pink);
+            color: #000;
+            padding: 10px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            transform: rotate(2deg);
+            margin-bottom: 20px;
+            box-shadow: -5px 5px 0 var(--neon-green);
+            border: 2px solid #000;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin: 20px 0;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--cyber-cyan);
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(57, 255, 20, 0.1);
+            border: 2px solid var(--neon-green);
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .location-tag::before {
+            content: '◉';
+            color: var(--neon-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--cyber-cyan);
+            padding: 20px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--cyber-cyan);
+            display: block;
+        }
+
+        .countdown-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-green);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px 0;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 1px solid var(--neon-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-green);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--neon-green);
+            text-transform: uppercase;
+        }
+
+        .section-title::before {
+            content: '▣';
+            color: var(--punk-pink);
+        }
+
+        /* Kuota Cards */
+        .kuota-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .kuota-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(57, 255, 20, 0.1) 100%);
+            border: 3px solid var(--punk-pink);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .kuota-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.3);
+        }
+
+        .kuota-card.sayur {
+            border-color: var(--leaf-green);
+            background: linear-gradient(135deg, rgba(34, 139, 34, 0.1) 0%, rgba(57, 255, 20, 0.1) 100%);
+        }
+
+        .kuota-card.sayur:hover {
+            box-shadow: 0 15px 40px rgba(34, 139, 34, 0.3);
+        }
+
+        .kuota-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .kuota-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--punk-pink);
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+        }
+
+        .kuota-card.sayur .kuota-number {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+
+        .kuota-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .kuota-desc {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--cyber-cyan);
+        }
+
+        .kuota-status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: var(--alert-red);
+            color: #000;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .kuota-status.open {
+            background: var(--neon-green);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.05) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border: 2px solid var(--neon-green);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(57, 255, 20, 0.03) 10px,
+                rgba(57, 255, 20, 0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--solar-gold);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card p, .info-card ul {
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .info-card li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+        }
+
+        /* Workshop Section */
+        .workshop-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .workshop-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 2px solid var(--cyber-cyan);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .workshop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--cyber-cyan) 0%, transparent 100%);
+            opacity: 0.2;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.2);
+            border-color: var(--solar-gold);
+        }
+
+        .workshop-type {
+            display: inline-block;
+            background: var(--cyber-cyan);
+            color: #000;
+            padding: 5px 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .workshop-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .workshop-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .workshop-desc {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .workshop-meta {
+            display: flex;
+            gap: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--neon-green);
+        }
+
+        .workshop-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Event Schedule */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--punk-pink) 0%, var(--neon-green) 50%, var(--cyber-cyan) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255, 0, 110, 0.05);
+            border-left: 3px solid var(--punk-pink);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--dark-bg);
+            border: 3px solid var(--punk-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--punk-pink);
+        }
+
+        .time-label {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--cyber-cyan);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--cyber-cyan);
+        }
+
+        .timeline-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Manifesto Section */
+        .manifesto {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(57, 255, 20, 0.1) 100%);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, var(--punk-pink), var(--neon-green), var(--cyber-cyan)) 1;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .manifesto::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 6rem;
+            color: var(--punk-pink);
+            opacity: 0.3;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .manifesto-text {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.3rem;
+            line-height: 2;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .manifesto-text strong {
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Registration Form */
+        .form-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-green);
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(57, 255, 20, 0.05);
+            border: 1px solid var(--neon-green);
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+            background: rgba(57, 255, 20, 0.1);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(57, 255, 20, 0.1);
+            border-color: var(--neon-green);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--neon-green);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: none;
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--punk-pink), var(--neon-green));
+            border: none;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, transparent 0%, rgba(57, 255, 20, 0.1) 100%);
+            border-top: 2px solid var(--neon-green);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--neon-green);
+            color: #000;
+            transform: rotate(360deg);
+        }
+
+        .footer-text {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--cyber-cyan);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Scanline Effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                gap: 5px;
+            }
+            
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .manifesto {
+                padding: 30px 20px;
+            }
+            
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .countdown-box {
+                min-width: 70px;
+                padding: 15px;
+            }
+
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+
+            .kuota-number {
+                font-size: 3rem;
+            }
+        }
+
+        /* Corner Decorations */
+        .corner-decoration {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--neon-green);
+        }
+
+        .corner-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .corner-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .corner-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        /* Marquee */
+        .marquee-container {
+            background: var(--punk-pink);
+            color: #000;
+            padding: 15px 0;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 0, 110, 0.1) 100%);
+            border: 2px solid var(--solar-gold);
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '★';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark-bg);
+            padding: 0 20px;
+            color: var(--solar-gold);
+            font-size: 1.5rem;
+        }
+
+        .highlight-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--solar-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Effects -->
+    <div class="scanlines"></div>
+    <div class="bg-grid"></div>
+    <div class="solar-particles" id="particles"></div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+        ⚡ NEXT EVENT: MINGGU, 5 APRIL 2026 // BUMIAYU, BREBES ⚡
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <span class="marquee">★ 10 KUOTA CUKUR GRATIS ★ 100 KUOTA SAYUR GRATIS ★ WORKSHOP SABLON CUKIL ★ WORKSHOP SABLON GESUT ★ WORKSHOP GELANG RAJUT ★ DAFTAR SEKARANG ★ </span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="date-badge">MINGGU, 5 APRIL 2026</div>
+            <div class="punk-badge">ANARCHO-ECO EVENT</div>
+            <h1 class="glitch" data-text="PASAR GRATIS BUMIAYU">PASAR GRATIS BUMIAYU</h1>
+            <p class="subtitle">_SYSTEM.REBOOT: EKONOMI TANPA UANG // EKOLOGI TANPA BATAS_</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-box">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">HARI</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">JAM</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">MENIT</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">DETIK</span>
+                </div>
+            </div>
+
+            <div class="location-tag">
+                BUMIAYU, BREBES, JAWA TENGAH // KOORDINAT: -6.9667° S, 109.1167° E
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#kuota" class="nav-link">[ KUOTA ]</a>
+            <a href="#workshop" class="nav-link">[ WORKSHOP ]</a>
+            <a href="#jadwal" class="nav-link">[ JADWAL ]</a>
+            <a href="#manifesto" class="nav-link">[ MANIFESTO ]</a>
+            <a href="#daftar" class="nav-link">[ DAFTAR ]</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Kuota Section -->
+        <section id="kuota">
+            <h2 class="section-title glitch" data-text="KUOTA_GRATIS">KUOTA_GRATIS</h2>
+            <div class="highlight-box">
+                <p class="highlight-text">TERBATAS! AMBIL KUOTA SECEPATNYA</p>
+            </div>
+            <div class="kuota-grid">
+                <div class="kuota-card">
+                    <span class="kuota-icon">✂️</span>
+                    <span class="kuota-number">10</span>
+                    <span class="kuota-label">KUOTA CUKUR GRATIS</span>
+                    <p class="kuota-desc">Potong rambut gratis oleh barber komunitas. Bawa rambutmu, tinggalkan fresh!</p>
+                    <span class="kuota-status">SLOT TERBATAS</span>
+                </div>
+                <div class="kuota-card sayur">
+                    <span class="kuota-icon">🥬</span>
+                    <span class="kuota-number">100</span>
+                    <span class="kuota-label">KUOTA SAYUR GRATIS</span>
+                    <p class="kuota-desc">Sayur segar dari kebun komunitas. Organik, lokal, gratis untuk semua.</p>
+                    <span class="kuota-status open">TERBUKA</span>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="corner-decoration corner-tl"></div>
+                    <div class="corner-decoration corner-br"></div>
+                    <h3>☀ CARA AMBIL KUOTA</h3>
+                    <ul>
+                        <li>Daftar online melalui form di bawah</li>
+                        <li>Tunjukkan konfirmasi saat registrasi onsite</li>
+                        <li>Kuota cukur: first come first served</li>
+                        <li>Sayur gratis: siapkan kantong/tas sendiri</li>
+                        <li>Bawa barang bekas untuk ditukar</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <div class="corner-decoration corner-tl"></div>
+                    <div class="corner-decoration corner-br"></div>
+                    <h3>⚡ SYARAT & KETENTUAN</h3>
+                    <ul>
+                        <li>Satu orang satu kuota per kategori</li>
+                        <li>Datang tepat waktu sesuai jadwal</li>
+                        <li>Bawa identitas sederhana</li>
+                        <li>Ikuti protokol zero waste</li>
+                        <li>Bantu share info ke komunitas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshop Section -->
+        <section id="workshop">
+            <h2 class="section-title glitch" data-text="WORKSHOP_MODULES">WORKSHOP_MODULES</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--cyber-cyan); font-family: 'Share Tech Mono', monospace;">
+                >>> 3 WORKSHOP SPESIAL | GRATIS | KUOTA TERBATAS <<<
+            </p>
+            <div class="workshop-container">
+                <div class="workshop-card">
+                    <span class="workshop-type">SENI GRAFIS</span>
+                    <span class="workshop-icon">🎨</span>
+                    <h4>SABLON CUKIL</h4>
+                    <p class="workshop-desc">
+                        Teknik sablon manual menggunakan cukilan/stensil dari kardus bekas. 
+                        Cetak poster, kaos, atau tote bag dengan desain punk-solarpunkmu sendiri.
+                        Material disediakan, bawa kain/kaos bekasmu!
+                    </p>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 menit</span>
+                        <span>👥 15 kuota</span>
+                    </div>
+                </div>
+
+                <div class="workshop-card">
+                    <span class="workshop-type">SENI GRAFIS</span>
+                    <span class="workshop-icon">🖌️</span>
+                    <h4>SABLON GESUT</h4>
+                    <p class="workshop-desc">
+                        Belajar teknik gesut/squeegee printing dengan tinta eco-friendly dari bahan alami. 
+                        Ciptakan pola abstrak atau figuratif di berbagai media. 
+                        Cocok untuk pemula yang ingin eksplorasi tekstil.
+                    </p>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 menit</span>
+                        <span>👥 15 kuota</span>
+                    </div>
+                </div>
+
+                <div class="workshop-card">
+                    <span class="workshop-type">FIBER CRAFT</span>
+                    <span class="workshop-icon">🧶</span>
+                    <h4>GELANG RAJUT</h4>
+                    <p class="workshop-desc">
+                        Rajut gelang persahabatan dan solidaritas menggunakan benang daur ulang dari fabric waste. 
+                        Pelajari teknik dasar merajut dan buat aksesori statement anti-fast fashion.
+                    </p>
+                    <div class="workshop-meta">
+                        <span>⏱ 60 menit</span>
+                        <span>👥 20 kuota</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p style="color: #fff; margin-bottom: 10px;">📢 SEMUA WORKSHOP GRATIS | MATERIAL DISediakan | Bawa pulang hasil karyamu!</p>
+                <p style="color: var(--neon-green); font-family: 'Share Tech Mono', monospace; font-size: 0.9rem;">
+                    Pendaftaran workshop via form registrasi di bawah
+                </p>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="jadwal">
+            <h2 class="section-title glitch" data-text="TIMELINE_5_APRIL">TIMELINE_5_APRIL</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time-label">07:00 - 08:00</span>
+                    <h4>SETUP & REGISTRASI</h4>
+                    <p>Persiapan area, instalasi panel surga portabel, dan registrasi peserta. Verifikasi kuota cukur & sayur.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">08:00 - 10:00</span>
+                    <h4>FREE MARKET HOURS</h4>
+                    <p>Sesi utama tukar-membarter barang. 100 kuota sayur gratis mulai didistribusikan.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">08:00 - 12:00</span>
+                    <h4>CUKUR GRATIS (10 KUOTA)</h4>
+                    <p>Sesi potong rambut gratis oleh barber komunitas. Appointment-based, check-in di meja registrasi.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">09:00 - 10:30</span>
+                    <h4>WORKSHOP SABLON CUKIL [SESI 1]</h4>
+                    <p>Kelas pertama sablon cukil. Kuota: 15 orang. Lokasi: Tenda Workshop A.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">10:30 - 12:00</span>
+                    <h4>WORKSHOP SABLON GESUT [SESI 1]</h4>
+                    <p>Kelas pertama sablon gesut. Kuota: 15 orang. Lokasi: Tenda Workshop A.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">12:00 - 13:00</span>
+                    <h4>COMMLUNCH SOLARPUNK</h4>
+                    <p>Makan siang bersama dari hasil berkebun komunitas. Menu vegan/vegetarian.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">13:00 - 14:30</span>
+                    <h4>WORKSHOP SABLON CUKIL [SESI 2]</h4>
+                    <p>Kelas kedua sablon cukil untuk 15 peserta lainnya.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">13:00 - 14:00</span>
+                    <h4>WORKSHOP GELANG RAJUT [SESI 1]</h4>
+                    <p>Kelas rajut gelang. Kuota: 20 orang. Lokasi: Tenda Workshop B.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">14:30 - 16:00</span>
+                    <h4>WORKSHOP SABLON GESUT [SESI 2]</h4>
+                    <p>Kelas kedua sablon gesut untuk 15 peserta lainnya.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">15:00 - 16:00</span>
+                    <h4>WORKSHOP GELANG RAJUT [SESI 2]</h4>
+                    <p>Kelas kedua gelang rajut untuk 20 peserta lainnya.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="time-label">16:00 - 17:00</span>
+                    <h4>CLEANUP PROTOCOL</h4>
+                    <p>Zero waste audit, pemilahan sampah, dan evaluasi event.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manifesto Section -->
+        <section id="manifesto">
+            <h2 class="section-title glitch" data-text="MANIFESTO_V.2.0">MANIFESTO_V.2.0</h2>
+            <div class="manifesto">
+                <p class="manifesto-text">
+                    "Di Bumiayu, 5 April 2026, kami bukan hanya berbagi barang—
+                    kami berbagi <strong>KEAHLIAN</strong>. 
+                    10 kepala terpotong rapi, 100 rumah tangga mendapat sayur segar, 
+                    puluhan tangan belajar menciptakan. 
+                    <strong>SABLON CUKIL</strong> melawan industri grafis berpolusi. 
+                    <strong>SABLON GESUT</strong> mengembalikan seni ke tangan. 
+                    <strong>GELANG RAJUT</strong> menyatukan kita dalam benang solidaritas. 
+                    Ini bukan charity. Ini <strong>MUTUAL AID</strong>. 
+                    Ini bukan konsumsi. Ini <strong>KREASI</strong>."
+                </p>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="daftar">
+            <h2 class="section-title glitch" data-text="REGISTRATION_PROTOCOL">REGISTRATION_PROTOCOL</h2>
+            <div class="form-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label>Nama_Lengkap / Nama_Panggilan *</label>
+                        <input type="text" placeholder="Masukkan nama atau alias punk-mu" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Kontak_WhatsApp *</label>
+                        <input type="tel" placeholder="Nomor untuk konfirmasi dan reminder" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ambil_Kuota_Gratis (pilih salah satu atau keduanya)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="kuotaCukur" name="kuota" value="cukur">
+                                <label for="kuotaCukur">✂️ Cukur Gratis (10 kuota)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="kuotaSayur" name="kuota" value="sayur">
+                                <label for="kuotaSayur">🥬 Sayur Gratis (100 kuota)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih_Workshop (boleh lebih dari satu, subject to availability)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="workshopCukil" name="workshop" value="cukil">
+                                <label for="workshopCukil">🎨 Sablon Cukil (15 kuota/sesi)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="workshopGesut" name="workshop" value="gesut">
+                                <label for="workshopGesut">🖌️ Sablon Gesut (15 kuota/sesi)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="workshopRajut" name="workshop" value="rajut">
+                                <label for="workshopRajut">🧶 Gelang Rajut (20 kuota/sesi)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferensi_Sesi (jika memilih workshop)</label>
+                        <select>
+                            <option value="">Pilih preferensi waktu</option>
+                            <option value="pagi">Pagi (09:00-12:00)</option>
+                            <option value="siang">Siang (13:00-16:00)</option>
+                            <option value="flexible">Flexible / Either</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Barang_Bekas_Yang_Dibawa (opsional)</label>
+                        <textarea rows="2" placeholder="Sebutkan barang yang akan kamu bawa untuk ditukar/donasi"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kontribusi_Volunteer (opsional)</label>
+                        <select>
+                            <option value="">Mau bantu sebagai volunteer?</option>
+                            <option value="setup">Setup & Logistik</option>
+                            <option value="documentation">Dokumentasi & Media</option>
+                            <option value="facilitator">Asisten Workshop</option>
+                            <option value="kitchen">Dapur Komunitas</option>
+                            <option value="cleanup">Cleanup Crew</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        >>> KONFIRMASI REGISTRASI <<<
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-link" title="Signal">📡</a>
+            <a href="#" class="social-link" title="WhatsApp">💬</a>
+            <a href="#" class="social-link" title="Instagram">📷</a>
+            <a href="#" class="social-link" title="Share">⚡</a>
+        </div>
+        <p class="footer-text">
+            // PASAR GRATIS BUMIAYU //<br>
+            _5 APRIL 2026_ | BREBES REGENCY | CENTRAL JAVA<br>
+            <span style="color: var(--neon-green);">powered by solar.punk.community</span>
+        </p>
+    </footer>
+
+    <script>
+        // Generate floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 6) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const eventDate = new Date('2026-04-05T07:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if at least one kuota or workshop is selected
+            const kuotaChecked = document.querySelectorAll('input[name="kuota"]:checked').length > 0;
+            const workshopChecked = document.querySelectorAll('input[name="workshop"]:checked').length > 0;
+            
+            if (!kuotaChecked && !workshopChecked) {
+                alert('>>> ERROR: PILIH MINIMAL SATU KUOTA ATAU WORKSHOP <<<');
+                return;
+            }
+            
+            alert('>>> REGISTRASI BERHASIL <<<\n\nTerima kasih telah mendaftar Pasar Gratis Bumiayu!\nTanggal: Minggu, 5 April 2026\n\nCek WhatsApp untuk konfirmasi dan detail lebih lanjut.\n\nSTAY REBEL. STAY GREEN. SEE YOU THERE!');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize
+        createParticles();
+
+        // Random glitch effect
+        setInterval(() => {
+            const glitches = document.querySelectorAll('.glitch');
+            const random = glitches[Math.floor(Math.random() * glitches.length)];
+            random.style.animation = 'none';
+            setTimeout(() => {
+                random.style.animation = '';
+            }, 10);
+        }, 5000);
+    </script>
+</body>
+</html>
